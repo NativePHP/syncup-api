@@ -13,6 +13,7 @@ Each commit holds the backend work from one video in the course, so you can jump
 | Commit message | Video |
 |---|---|
 | `Authentication` | Sanctum token auth: register, login, logout, and the current user |
+| `Fetching Data from the Cloud` | Chats, participants and messages tables, demo conversations, and the chat list and conversation endpoints |
 
 ## Endpoints
 
@@ -22,6 +23,8 @@ Each commit holds the backend work from one video in the course, so you can jump
 | `POST` | `/api/login` | None | Log in and get a token |
 | `POST` | `/api/logout` | Bearer token | Revoke the current token |
 | `GET` | `/api/user` | Bearer token | Get the logged-in user |
+| `GET` | `/api/chats` | Bearer token | Your chats, newest first, each with its last message |
+| `GET` | `/api/chats/{chat}` | Bearer token | One conversation and its messages (`403` if you're not in it) |
 
 Send an `Accept: application/json` header with every request, so validation errors come back as JSON with a `422` status.
 
@@ -40,10 +43,10 @@ cd syncup-api
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate
+php artisan migrate --seed
 ```
 
-The app uses SQLite by default, so there's no database server to set up.
+The app uses SQLite by default, so there's no database server to set up. The seeder adds demo users and conversations. Every demo user's password is `password`, and the course logs in as `maya@example.com`, with `david@example.com` on the other side of the main conversation. The demo messages are timed relative to when you seed, so run `php artisan migrate:fresh --seed` again to bring "Today" and "Yesterday" back up to date.
 
 ### Run the API
 
