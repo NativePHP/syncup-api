@@ -14,6 +14,7 @@ Each commit holds the backend work from one video in the course, so you can jump
 |---|---|
 | `Authentication` | Sanctum token auth: register, login, logout, and the current user |
 | `Fetching Data from the Cloud` | Chats, participants and messages tables, demo conversations, and the chat list and conversation endpoints |
+| `Sending Messages` | The send message endpoint |
 
 ## Endpoints
 
@@ -25,6 +26,7 @@ Each commit holds the backend work from one video in the course, so you can jump
 | `GET` | `/api/user` | Bearer token | Get the logged-in user |
 | `GET` | `/api/chats` | Bearer token | Your chats, newest first, each with its last message |
 | `GET` | `/api/chats/{chat}` | Bearer token | One conversation and its messages (`403` if you're not in it) |
+| `POST` | `/api/chats/{chat}/messages` | Bearer token | Send a message to a conversation (`403` if you're not in it) |
 
 Send an `Accept: application/json` header with every request, so validation errors come back as JSON with a `422` status.
 
